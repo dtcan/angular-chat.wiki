@@ -67,4 +67,44 @@ You will need to edit the **requests.ts** file according to your implementation.
 Parameters:
 * `convo : object` An object representing the convo that was clicked
 
-This event handler is called when a convo in the sidebar is clicked. Any changes you make to the _convo_ parameter will be updated in the sidebar. This main reason I added this was so you can set the _emphasis_ property to **null** when a conversation is read.
+This event handler is called when a convo in the sidebar is clicked. Any changes you make to the _convo_ parameter will be updated in the sidebar.
+
+### getPlaceholderText
+Parameters:
+* `conversationId : any` The unique identifier for the currently active conversation
+
+The text returned by this function is displayed in the text input box at the bottom of the conversation view. You can use this to let the user know when someone else is typing.
+
+### getUserId
+Parameters: None
+
+Return the unique identifier for the user that is currently logged in.
+
+### getConvos
+Parameters:
+* `callback : any` A callback function which takes an array of convo objects as a parameter
+* `userId : any` The unique identifier for the user that is currently logged in
+
+This function is expected to pass a list of convos available to the user to the _callback_ function.
+
+### getConversation
+Parameters:
+* `callback : any` A callback function which takes an array of message objects as a parameter
+* `userId : any` The unique identifier for the user that is currently logged in
+* `conversationId : any` The unique identifier for the requested conversation
+* `pageNum : number` A number for which page of the conversation should be retrieved, with 0 being the most recent messages
+
+This function is expected to pass an array of messages, representing a page of the conversation, to the _callback_ function. In order for the infinite scroll to work properly, a page of the conversation must have enough messages to exceed the visible screen size (if enough messages exist in the conversation).
+
+### sendMessage
+Parameters:
+* `message : string` The content of the message to send
+* `conversationId : any` The unique identifier for the conversation where the message was sent
+
+Send a message from the current user in the given conversation.
+
+### shouldUpdate
+Parameters:
+* `userId : any` A unique identifier for the user that is currently logged in
+
+Should return **true** if any relevant conversations need to be updated in the UI. _shouldUpdate_ will be checked before _getConvos_ is ever called and before _getConversation_ is called to update the current conversation.
