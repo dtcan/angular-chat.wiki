@@ -1,6 +1,4 @@
 # Hello there!
-**WARNING**: This wiki is incomplete.
-
 Thank you for using AngularChat! In this wiki, you'll find information on how to use this source code in your own project. You can clone and build this repository to see a demo of AngularChat, with example conversations.
 
 ![AngularChat Demo](https://i.imgur.com/lA0HeJM.png)
