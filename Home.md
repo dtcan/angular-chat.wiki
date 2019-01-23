@@ -40,7 +40,7 @@ Properties:
 * `author : string` A name for the author of this message, displayed above the message box if this is non-empty
 * `content : string` A main text content of this message
 * `subcontent : string` A small string displayed below the message box, usually indicating who has seen the message
-* `time : any` An object, which is passed to _getDateString_, representing the time when this message was sent
+* `time : string` A string representing the time when this message was sent
 * `align : string` Either "left" or "right", indicating the side on which the message will be displayed
 
 Example:
@@ -59,7 +59,7 @@ This message object will be displayed as:
 ![Message Example](https://i.imgur.com/xb3eNR6.png)
 
 ## Customization
-You will need to edit the **requests.ts** file according to your implementation. There are 8 functions you will need to provide: _onConvoSelect_, _getPlaceholderText_, _getUserId_, _getConvos_, _getConversation_, _getDateString_, _sendMessage_, _shouldUpdate_.
+You will need to edit the **requests.ts** file according to your implementation. There are 7 functions you will need to provide: _onConvoSelect_, _getPlaceholderText_, _getUserId_, _getConvos_, _getConversation_, _sendMessage_, _shouldUpdate_.
 
 ### onConvoSelect
 Parameters:
