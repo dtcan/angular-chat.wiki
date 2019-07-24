@@ -16,7 +16,7 @@ Properties:
 * `id : any` The unique identifier for the conversation that this convo represents
 * `title : string` The header for the convo, usually the contact or group name
 * `subtitle : string` A small string displayed below the header, usually the last message in the conversation
-* `img : string` The _src_ attribute for the `<img>` tag in the convo, **WARNING**: This string bypasses the DomSanitizer, so make sure this string is safe in order to prevent cross-site scripting (XSS)!
+* `img : string` The _src_ attribute for the `<img>` tag in the convo, **WARNING**: This string bypasses the DomSanitizer, so make sure this string is safe in order to prevent [cross-site scripting (XSS)](https://www.owasp.org/index.php/Script_in_IMG_tags) on older browsers!
 * `emphasis : string` Text content to display in a badge above the header, no badge will display if this is **null**
 
 Example:
