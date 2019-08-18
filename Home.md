@@ -4,7 +4,7 @@ Thank you for using AngularChat! In this wiki, you'll find information on how to
 ![AngularChat Demo](https://i.imgur.com/lA0HeJM.png)
 
 ## Structure and Terminology
-It starts with a **message**: text content with a time stamp and additional info. An array of messages is called a **conversation**. Conversations which are available to the current **user** are represented as items in the sidebar, which I'll call a **convo**. When the user clicks on a convo, the associated conversation will appear in the conversation view. _Every user, conversation, and message must have an **id**entifier._
+It starts with a **message**: content with a time stamp and additional info. An array of messages is called a **conversation**. Conversations which are available to the current **user** are represented as items in the sidebar, which I'll call a **convo**. When the user clicks on a convo, the associated conversation will appear in the conversation view. _Every user, conversation, and message must have an **id**entifier._
 
 ## Objects
 
@@ -16,7 +16,7 @@ Properties:
 * `id : any` The unique identifier for the conversation that this convo represents
 * `title : string` The header for the convo, usually the contact or group name
 * `subtitle : string` A small string displayed below the header, usually the last message in the conversation
-* `img : string` The _src_ attribute for the `<img>` tag in the convo, **WARNING**: This string bypasses the DomSanitizer, so make sure this string is safe in order to prevent [cross-site scripting (XSS)](https://www.owasp.org/index.php/Script_in_IMG_tags) on older browsers!
+* `img : string` The _src_ attribute for the `<img>` tag in the convo
 * `emphasis : string` Text content to display in a badge above the header, no badge will display if this is **null**
 
 Example:
@@ -37,6 +37,9 @@ This convo object will display as:
 
 Properties:
 * `id : any` The unique identifier for this message
+* `type : string` The type of content this message contains, should be one of:
+    - `text` Text based content. The `content` property will be displayed as a string
+    - `image` Image content. The `content` property is either a URL or a Base64 encoded string
 * `author : string` A name for the author of this message, displayed above the message box if this is non-empty
 * `content : string` A main text content of this message
 * `subcontent : string` A small string displayed below the message box, usually indicating who has seen the message
